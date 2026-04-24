@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Minou_game_zone</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:#fff}
+#intro{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#game{display:none}
+img{width:300px;height:200px;border-radius:10px;margin:10px}
+button{padding:10px;margin:5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="intro">
+<h1>Minou_game_zone</h1>
+<p>اتمنى ان تعجبكم اللعبة ❤️</p>
+</div>
+
+<div id="game">
+<h2>المرحلة <span id="level">1</span></h2>
+<h3>السكور: <span id="score">0</span></h3>
+
+<p id="question"></p>
+<img id="img">
+
+<div id="answers"></div>
+</div>
+
+<script>
+let level=0;
+let score=0;
+
+let questions = [
+{
+q:"ما هذا الحيوان؟",
+img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg",
+answers:["قطة","كلب","حصان","بقرة"],
+correct:0
+},
+{
+q:"ما هذا؟",
+img:"https://upload.wikimedia.org/wikipedia/commons/6/6e/Golde33443.jpg",
+answers:["قطة","كلب","نمر","أسد"],
+correct:1
+},
+{
+q:"أي صورة تمثل سيارة؟",
+img:"https://upload.wikimedia.org/wikipedia/commons/7/7e/Toyota_GR_Supra_Genf_2019_1Y7A5663.jpg",
+answers:["طائرة","سيارة","دراجة","قطار"],
+correct:1
+}
+];
+
+// نكررهم ليوصلوا 25 مرحلة
+while(questions.length<25){
+questions.push(questions[questions.length%3]);
+}
+
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("game").style.display="block";
+load();
+},5000);
+
+function load(){
+let q=questions[level];
+document.getElementById("level").innerText=level+1;
+document.getElementById("score").innerText=score;
+document.getElementById("question").innerText=q.q;
+document.getElementById("img").src=q.img;
+
+let div=document.getElementById("answers");
+div.innerHTML="";
+
+q.answers.forEach((a,i)=>{
+let b=document.createElement("button");
+b.innerText=a;
+b.onclick=()=>check(i);
+div.appendChild(b);
+});
+}
+
+function check(i){
+if(i===questions[level].correct){
+score+=10;
+alert("صح! +10 🔥");
+}else{
+alert("غلط 😅");
+}
+level++;
+
+if(level<25){
+load();
+}else{
+alert("انتهت اللعبة! سكورك: "+score);
+}
+}
+</script>
+
+</body>
+</html>
